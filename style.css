@@ -1,0 +1,494 @@
+/* Pota Hood - Inspired by TruthArts DNA, Simplified for Street Vibes */
+
+/* CSS Variables - TruthArts DNA */
+:root {
+  /* Colors */
+  --c-black: #0b0b0b;
+  --c-charcoal: #222;
+  --c-white: #f9f5f1;
+  --c-orange: #fe6544;
+  --c-yellow: #e0bd42;
+  --c-blue: #349da4;
+  --c-pink: #ee4be8;
+  --c-red: #ed4747;
+  --c-green: #72ab4c;
+  
+  /* Fonts */
+  --f-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --f-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 96px;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--f-body);
+  background: var(--c-black);
+  color: var(--c-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(11, 11, 11, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--c-charcoal);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--c-orange), var(--c-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav a {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--c-orange);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+  margin-top: 80px;
+  background: linear-gradient(180deg, var(--c-black) 0%, var(--c-charcoal) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(254, 101, 68, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(254, 101, 68, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}
+
+.hero-content {
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--c-orange);
+  color: var(--c-black);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  border-radius: 4px;
+}
+
+.hero-title {
+  font-size: clamp(60px, 12vw, 140px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: var(--space-md);
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--c-yellow);
+  margin-bottom: var(--space-lg);
+  text-transform: uppercase;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 18px 36px;
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.btn-primary {
+  background: var(--c-yellow);
+  color: var(--c-black);
+  border-color: var(--c-black);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(224, 189, 66, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--c-white);
+  border-color: var(--c-white);
+}
+
+.btn-secondary:hover {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+/* Cards Section */
+.cards {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-md);
+}
+
+.card {
+  padding: var(--space-lg);
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--c-white);
+}
+
+.card-orange {
+  background: linear-gradient(135deg, var(--c-orange), #d94f2f);
+}
+
+.card-yellow {
+  background: linear-gradient(135deg, var(--c-yellow), #c9a02e);
+}
+
+.card-blue {
+  background: linear-gradient(135deg, var(--c-blue), #287a80);
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: var(--space-xs);
+}
+
+.card-title {
+  font-size: 36px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -1px;
+}
+
+.card-text {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Collection Section */
+.collection {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.collection-header,
+.roadmap-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.collection-label,
+.roadmap-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  margin-bottom: var(--space-xs);
+}
+
+.collection-title,
+.roadmap-title {
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.nft-card {
+  position: relative;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--c-orange), var(--c-yellow));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+.nft-card:hover {
+  transform: scale(1.05) rotate(2deg);
+  border-color: var(--c-white);
+}
+
+.nft-placeholder {
+  font-size: 64px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.nft-rarity {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--c-yellow);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.collection-note {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-yellow);
+}
+
+/* Roadmap Section */
+.roadmap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.roadmap-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.roadmap-item {
+  background: var(--c-charcoal);
+  padding: var(--space-md);
+  border-radius: 12px;
+  border-left: 6px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.roadmap-item:hover {
+  transform: translateX(8px);
+  border-color: var(--c-yellow);
+}
+
+.roadmap-active {
+  background: linear-gradient(135deg, rgba(254, 101, 68, 0.2), rgba(224, 189, 66, 0.2));
+  border-color: var(--c-yellow);
+}
+
+.roadmap-phase {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  margin-bottom: 4px;
+}
+
+.roadmap-name {
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.roadmap-status {
+  background: var(--c-orange);
+  color: var(--c-black);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.roadmap-active .roadmap-status {
+  background: var(--c-yellow);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Footer */
+.footer {
+  background: var(--c-charcoal);
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-title {
+  font-size: 36px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.social-link {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border: 2px solid var(--c-white);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.social-link:hover {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+.footer-note {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  
+  .nav {
+    gap: var(--space-sm);
+  }
+  
+  .hero-cta {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .roadmap-item {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-sm);
+  }
+  
+  .social-links {
+    flex-direction: column;
+  }
+}
